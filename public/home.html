@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social City - קהילה עירונית</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-header">
+    <div class="header-brand">
+      <div class="brand-name">Social City</div>
+      <div class="brand-tag">הקהילה המקומית שלך</div>
+    </div>
+    <div class="header-user">
+      <div class="user-details">
+        <div id="headerUsername">שלום, משתמש</div>
+        <div id="headerCity">עיר: --</div>
+        <div id="headerRole">תפקיד: <span id="roleDisplay">--</span> <span id="adminBadge" class="admin-badge" style="display:none;">מנהל</span></div>
+      </div>
+      <button id="logoutButton" class="btn btn-primary">התנתק</button>
+    </div>
+  </div>
+
+  <div class="main-layout">
+    <aside class="right-sidebar">
+      <div class="card sidebar-card">
+        <h2>הקהילה שלי</h2>
+        <nav class="menu-list">
+          <button class="menu-item active">דף הבית</button>
+          <button class="menu-item" onclick="alert('האפשרות תתווסף בשלב הבא')">פוסטים בעיר</button>
+          <button class="menu-item" onclick="alert('האפשרות תתווסף בשלב הבא')">שכנים</button>
+          <button class="menu-item" onclick="alert('האפשרות תתווסף בשלב הבא')">הודעות</button>
+          <button class="menu-item" onclick="alert('האפשרות תתווסף בשלב הבא')">דיווחים</button>
+          <button id="adminPanelButton" class="menu-item" style="display:none;" onclick="alert('האפשרות תתווסף בשלב הבא')">ניהול קהילה</button>
+        </nav>
+      </div>
+    </aside>
+
+    <section class="feed-container">
+      <div class="card create-post-card">
+        <div class="section-header">
+          <div>
+            <h2>שתף עדכון עם הקהילה</h2>
+            <p class="subtext">מה תרצה לשתף עם תושבי העיר שלך?</p>
+          </div>
+          <span class="community-badge">קהילה עירונית</span>
+        </div>
+        <textarea id="postContent" placeholder="כתוב כאן פוסט חדש..." rows="5"></textarea>
+        <div class="form-actions">
+          <button id="publishButton" class="btn btn-primary">פרסם לקהילה</button>
+        </div>
+        <div id="postMessage" class="message"></div>
+      </div>
+
+      <div class="section-title">
+        <h2 id="feedTitle">פוסטים מהעיר שלך</h2>
+      </div>
+      <div id="postsList" class="posts-list"></div>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <h3 id="emptyStateTitle">עדיין אין פוסטים.</h3>
+        <p>תהיה הראשון שמפרסם משהו לקהילה.</p>
+      </div>
+    </section>
+
+    <aside class="left-sidebar">
+      <div class="card sidebar-card">
+        <h3>ברוכים הבאים לקהילה של <span id="panelCity">...</span></h3>
+        <p>כאן אפשר לשתף עדכונים, שאלות, עזרה והמלצות.</p>
+      </div>
+      <div class="card sidebar-card">
+        <h3>כללי הקהילה</h3>
+        <ol>
+          <li>מדברים בכבוד</li>
+          <li>לא מפרסמים תוכן פוגעני</li>
+          <li>שומרים על קהילה נקייה</li>
+        </ol>
+      </div>
+      <div class="card sidebar-card">
+        <h3>בקרוב</h3>
+        <ul>
+          <li>תגובות</li>
+          <li>לייקים</li>
+          <li>הודעות פרטיות</li>
+          <li>דיווחים</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>

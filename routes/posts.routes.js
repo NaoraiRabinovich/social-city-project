@@ -7,10 +7,23 @@ const router = express.Router();
 router.get('/', requireAuth, async (req, res) => {
   try {
     const user = req.session.user;
-    let postsQuery = `SELECT p.id, p.content, p.city, p.created_at, p.user_id, u.username, u.role
+    let postsQuery = `SELECT 
+      p.id, 
+      p.content, 
+      p.city, 
+      p.created_at, 
+      p.user_id, 
+      u.username,
+      (SELECT COUNT(*) FROM likes WHERE likes.post_id = p.id) AS like_count,
+      (SELECT COUNT(*) FROM comments WHERE comments.post_id = p.id) AS comment_count,
+      EXISTS(
+        SELECT 1 FROM likes 
+        WHERE likes.post_id = p.id 
+        AND likes.user_id = ?
+      ) AS liked_by_me
       FROM posts p
       JOIN users u ON p.user_id = u.id`;
-    const params = [];
+    const params = [user.id];
 
     if (user.role !== 'admin') {
       postsQuery += ' WHERE p.city = ?';
@@ -19,7 +32,15 @@ router.get('/', requireAuth, async (req, res) => {
 
     postsQuery += ' ORDER BY p.created_at DESC';
     const [posts] = await pool.execute(postsQuery, params);
-    res.json({ success: true, posts });
+    
+    const postsWithCounts = posts.map(post => ({
+      ...post,
+      like_count: parseInt(post.like_count) || 0,
+      comment_count: parseInt(post.comment_count) || 0,
+      liked_by_me: post.liked_by_me ? true : false
+    }));
+    
+    res.json({ success: true, posts: postsWithCounts });
   } catch (err) {
     console.error(err);
     res.status(500).json({ success: false, message: 'שגיאת שרת. לא ניתן לטעון את הפוסטים.' });

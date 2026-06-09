@@ -1,5 +1,15 @@
 const loginForm = document.getElementById('loginForm');
 const messageDiv = document.getElementById('message');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
+
+if (togglePassword && passwordInput) {
+  togglePassword.addEventListener('click', () => {
+    const isHidden = passwordInput.type === 'password';
+    passwordInput.type = isHidden ? 'text' : 'password';
+    togglePassword.textContent = isHidden ? '🙈' : '👁';
+  });
+}
 
 loginForm.addEventListener('submit', async (event) => {
   event.preventDefault();

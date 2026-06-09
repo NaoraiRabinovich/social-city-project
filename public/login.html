@@ -6,19 +6,26 @@
   <title>התחבר - רשת קהילתית</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="container">
+<body class="auth-page">
+  <div class="auth-card">
     <h1>התחברות</h1>
     <div id="message" class="message"></div>
     <form id="loginForm">
-      <label for="email">אימייל</label>
-      <input type="email" id="email" name="email" required />
-      <label for="password">סיסמה</label>
-      <input type="password" id="password" name="password" required />
-      <button type="submit">התחבר</button>
+      <div class="form-group">
+        <label for="email">אימייל</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">סיסמה</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" required />
+          <button type="button" id="togglePassword" class="toggle-password" aria-label="הצג או הסתר סיסמה">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="auth-btn">התחבר</button>
     </form>
-    <div class="footer">
-      אין לך חשבון? <a href="register.html">הרשם כאן</a>
+    <div class="auth-footer">
+      אין לך חשבון? <a href="register.html" class="auth-link">הרשם כאן</a>
     </div>
   </div>
   <script src="js/login.js"></script>

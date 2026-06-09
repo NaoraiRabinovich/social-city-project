@@ -2,6 +2,8 @@ const express = require('express');
 const session = require('express-session');
 const authRoutes = require('./routes/auth.routes');
 const postsRoutes = require('./routes/posts.routes');
+const commentsRoutes = require('./routes/comments.routes');
+const likesRoutes = require('./routes/likes.routes');
 
 const app = express();
 const PORT = 3000;
@@ -20,6 +22,8 @@ app.use(
 app.use(express.static('public'));
 app.use('/api/auth', authRoutes);
 app.use('/api/posts', postsRoutes);
+app.use('/api/comments', commentsRoutes);
+app.use('/api/likes', likesRoutes);
 
 app.get('/', (req, res) => {
   res.redirect('/login.html');

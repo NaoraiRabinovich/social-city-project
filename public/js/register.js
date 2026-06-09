@@ -1,7 +1,17 @@
 const registerForm = document.getElementById('registerForm');
 const messageDiv = document.getElementById('message');
+const passwordInput = document.getElementById('password');
+const togglePassword = document.getElementById('togglePassword');
 
-registerForm.addEventListener('submit', async (event) => {
+if (togglePassword && passwordInput) {
+  togglePassword.addEventListener('click', () => {
+    const isHidden = passwordInput.type === 'password';
+    passwordInput.type = isHidden ? 'text' : 'password';
+    togglePassword.textContent = isHidden ? '🙈' : '👁';
+  });
+}
+
+registerForm.addEventListener('submit', async (event) => 
   event.preventDefault();
   messageDiv.textContent = '';
   messageDiv.className = 'message';

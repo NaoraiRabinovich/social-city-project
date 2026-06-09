@@ -6,25 +6,38 @@
   <title>הרשמה - רשת קהילתית</title>
   <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="container">
+<body class="auth-page">
+  <div class="auth-card">
     <h1>הרשמה</h1>
     <div id="message" class="message"></div>
     <form id="registerForm">
-      <label for="username">שם משתמש</label>
-      <input type="text" id="username" name="username" required />
-      <label for="email">אימייל</label>
-      <input type="email" id="email" name="email" required />
-      <label for="password">סיסמה</label>
-      <input type="password" id="password" name="password" required />
-      <label for="city">עיר</label>
-      <input type="text" id="city" name="city" required />
-      <label for="age">גיל</label>
-      <input type="number" id="age" name="age" min="16" required />
-      <button type="submit">הרשם</button>
+      <div class="form-group">
+        <label for="username">שם משתמש</label>
+        <input type="text" id="username" name="username" required />
+      </div>
+      <div class="form-group">
+        <label for="email">אימייל</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-group">
+        <label for="password">סיסמה</label>
+        <div class="password-wrapper">
+          <input type="password" id="password" name="password" required />
+          <button type="button" id="togglePassword" class="toggle-password" aria-label="הצג או הסתר סיסמה">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="city">עיר</label>
+        <input type="text" id="city" name="city" required />
+      </div>
+      <div class="form-group">
+        <label for="age">גיל</label>
+        <input type="number" id="age" name="age" min="16" required />
+      </div>
+      <button type="submit" class="auth-btn">הרשם</button>
     </form>
-    <div class="footer">
-      כבר יש לך חשבון? <a href="login.html">התחבר כאן</a>
+    <div class="auth-footer">
+      כבר יש לך חשבון? <a href="login.html" class="auth-link">התחבר כאן</a>
     </div>
   </div>
   <script src="js/register.js"></script>
